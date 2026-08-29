@@ -56,15 +56,28 @@ a:hover {
 }
 
 .navbar {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 28px 0;
   border-bottom: 1px solid #d8d3c8;
 }
 
+.nav-home {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+}
+
+.home-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
 .navbar-links {
   display: flex;
+  justify-self: center;
   gap: 32px;
   font-size: 15px;
   letter-spacing: 0.02em;
