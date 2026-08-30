@@ -1,9 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
   --background: #f2efe7;
   --foreground: #171715;
   --muted: #6f6b63;
+  --panel: #e9e2d6;
+  --line: rgba(23, 23, 21, 0.18);
 }
 
 * {
@@ -18,9 +21,15 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Helvetica, sans-serif;
+  font-family: "Inter", Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 a {
@@ -38,21 +47,56 @@ a:hover {
 }
 
 .home {
-  padding: 96px 0;
+  min-height: calc(100vh - 102px);
+  display: flex;
+  align-items: center;
+  padding: 0 0 40px;
+}
+
+.hero {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 320px);
+  align-items: center;
+  gap: 52px;
+  min-height: 420px;
+}
+
+.hero-copy {
+  margin-top: 0;
 }
 
 .home h1 {
   margin: 0;
-  font-size: 32px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.1rem, 6vw, 6rem);
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  font-weight: 600;
 }
 
-.home p {
-  max-width: 620px;
-  margin-top: 8px;
+.intro {
+  max-width: 650px;
+  margin: 28px 0 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.portrait-frame {
+  width: min(100%, 320px);
+  justify-self: end;
+  background: var(--panel);
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(23, 23, 21, 0.04);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #e5dfd5;
 }
 
 .navbar {
@@ -69,6 +113,12 @@ a:hover {
   align-items: center;
 }
 
+.nav-spacer {
+  justify-self: end;
+  width: 22px;
+  height: 22px;
+}
+
 .home-icon {
   width: 22px;
   height: 22px;
@@ -81,4 +131,193 @@ a:hover {
   gap: 32px;
   font-size: 15px;
   letter-spacing: 0.02em;
+}
+
+.page-shell {
+  padding: 52px 0 90px;
+}
+
+.content-page {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.content-page h1 {
+  margin: 0 0 32px;
+  font-size: clamp(2.3rem, 4vw, 4.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+}
+
+.entry-list {
+  display: grid;
+  gap: 28px;
+}
+
+.entry-card {
+  padding: 0 0 26px;
+  border-bottom: 1px solid rgba(23, 23, 21, 0.12);
+}
+
+.entry-meta {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.entry-card h2,
+.gallery-copy h2,
+.about-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 2.5vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+}
+
+.entry-link {
+  color: inherit;
+}
+
+.entry-link:hover {
+  opacity: 0.75;
+}
+
+.entry-card p,
+.gallery-copy p,
+.about-section li,
+.entry-page p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.entry-card a,
+.gallery-copy a {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.timeline {
+  display: grid;
+  gap: 32px;
+}
+
+.timeline-item {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(23, 23, 21, 0.12);
+}
+
+.timeline-content {
+  display: grid;
+  gap: 10px;
+}
+
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: #e7dfd7;
+  border-radius: 10px;
+}
+
+.image-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  width: min(100%, 720px);
+}
+
+.compact-video {
+  max-width: 680px;
+}
+
+.media-image,
+.media-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.media-video {
+  min-height: 100%;
+}
+
+.about-page {
+  max-width: 1000px;
+}
+
+.stacked-sections {
+  display: grid;
+  gap: 36px;
+}
+
+.about-section {
+  padding-bottom: 10px;
+}
+
+.about-section ul {
+  margin: 12px 0 0;
+  padding-left: 1.4rem;
+}
+
+.about-section li + li {
+  margin-top: 10px;
+}
+
+.entry-page {
+  max-width: 760px;
+}
+
+.entry-page h1 {
+  margin: 0 0 18px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .home {
+    padding-top: 80px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: auto;
+  }
+
+  .hero-copy {
+    margin-top: 0;
+  }
+
+  .portrait-frame {
+    justify-self: start;
+    width: min(100%, 260px);
+  }
+
+  .site-shell {
+    width: min(100% - 24px, 1100px);
+  }
 }

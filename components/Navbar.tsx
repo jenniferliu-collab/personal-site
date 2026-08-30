@@ -28,6 +28,8 @@ export default function Navbar() {
         <Link href="/writing">Writing</Link>
         <Link href="/media">Media</Link>
       </div>
+
+      <div className="nav-spacer" aria-hidden="true" />
     </nav>
   );
 }
