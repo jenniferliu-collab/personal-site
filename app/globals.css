@@ -263,13 +263,61 @@ a:hover {
   max-width: 1000px;
 }
 
-.stacked-sections {
+.about-timeline {
+  position: relative;
   display: grid;
-  gap: 36px;
+  gap: 0;
+  padding: 24px 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: draw-timeline linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes draw-timeline {
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .about-section {
-  padding-bottom: 10px;
+  position: relative;
+  width: 50%;
+  padding: 0 48px 72px 0;
+  animation: reveal-timeline-item linear both;
+  animation-timeline: view(block);
+  animation-range: entry 10% cover 35%;
+}
+
+.about-section:nth-of-type(odd) {
+  justify-self: start;
+  text-align: right;
+}
+
+.about-section:nth-of-type(even) {
+  justify-self: end;
+  padding-right: 0;
+  padding-left: 48px;
+}
+
+@keyframes reveal-timeline-item {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .about-section ul {
@@ -279,6 +327,30 @@ a:hover {
 
 .about-section li + li {
   margin-top: 10px;
+}
+
+.timeline-placeholder {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.about-section::after {
+  position: absolute;
+  top: 5px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--background);
+  content: "";
+}
+
+.about-section:nth-of-type(even)::after {
+  right: auto;
+  left: -4px;
 }
 
 .entry-page {
@@ -319,5 +391,27 @@ a:hover {
 
   .site-shell {
     width: min(100% - 24px, 1100px);
+  }
+
+  .about-timeline {
+    padding-left: 28px;
+  }
+
+  .timeline-line {
+    left: 4px;
+  }
+
+  .about-section,
+  .about-section:nth-of-type(even) {
+    width: 100%;
+    padding: 0 0 56px;
+    text-align: left;
+  }
+
+  .about-section::after,
+  .about-section:nth-of-type(even)::after {
+    top: 5px;
+    right: auto;
+    left: -28px;
   }
 }

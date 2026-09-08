@@ -1,41 +1,22 @@
-import {
-  clubs,
-  favoriteSongs,
-  intellectualInterests,
-} from "@/data/content";
-
 export default function About() {
   return (
     <main className="page-shell">
       <section className="content-page about-page">
         <h1>About me</h1>
 
-        <div className="stacked-sections">
+        <div className="about-timeline">
+          <span className="timeline-line" aria-hidden="true" />
+
           <section className="about-section">
-            <h2>What I’m interested in</h2>
-            <ul>
-              {intellectualInterests.map((interest) => (
-                <li key={interest}>{interest}</li>
-              ))}
-            </ul>
+            <p className="timeline-placeholder">My interests</p>
           </section>
 
           <section className="about-section">
-            <h2>Clubs and activities</h2>
-            <ul>
-              {clubs.map((club) => (
-                <li key={club}>{club}</li>
-              ))}
-            </ul>
+            <p className="timeline-placeholder">ADD YOUR TEXT HERE</p>
           </section>
 
           <section className="about-section">
-            <h2>Favorite songs</h2>
-            <ul>
-              {favoriteSongs.map((song) => (
-                <li key={song}>{song}</li>
-              ))}
-            </ul>
+            <p className="timeline-placeholder">ADD YOUR TEXT HERE</p>
           </section>
         </div>
       </section>
